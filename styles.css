@@ -1,0 +1,380 @@
+/* =========================================
+   ROMA GESTÃO - STYLES
+   Todas as cores principais estão nas variáveis abaixo.
+   Para mudar a identidade visual, altere APENAS as variáveis em :root.
+========================================= */
+
+:root {
+    /* Cores principais */
+    --primary-color: #c0392b;        /* Cor principal (botões, títulos, detalhes) */
+    --secondary-color: #f39c12;      /* Cor de destaque opcional */
+    --dark-color: #121212;           /* Fundo escuro (navbar, footer) */
+    --light-bg-color: #f8f9fa;       /* Fundo claro das seções */
+    --text-color: #333333;           /* Cor padrão do texto */
+    --muted-text-color: #6c757d;     /* Texto secundário */
+
+    /* Cores auxiliares */
+    --card-bg-color: #ffffff;
+    --border-soft-color: #e5e5e5;
+
+    /* Configurações gerais */
+    --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.08);
+    --radius-soft: 0.75rem;
+
+    --navbar-height: 90px;
+
+}
+
+/* =========================================
+   RESET BÁSICO / GERAIS
+========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text-color);
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Links */
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+a:hover {
+    color: #a93226;
+    text-decoration: none;
+}
+
+/* Títulos */
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    background-color: var(--dark-color) !important;
+}
+
+.navbar-brand span {
+    letter-spacing: 0.12em;
+    font-size: 1.1rem;
+}
+
+.navbar-brand img {
+    display: block;
+}
+
+.nav-link {
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    position: relative;
+    color: #f1f1f1 !important;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--secondary-color) !important;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.15rem;
+    width: 0;
+    height: 2px;
+    background-color: var(--secondary-color);
+    transition: width 0.2s ease, left 0.2s ease;
+}
+
+.nav-link:hover::after,
+.nav-link:focus::after {
+    width: 60%;
+    left: 20%;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+    min-height: calc(100vh - var(--navbar-height));
+    padding: 6rem 1rem;
+    background: linear-gradient(
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.8)
+        ),
+        url("images/bg-condominio-hero.jpg") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-section h1 {
+    font-size: clamp(2.1rem, 3vw, 3rem);
+    margin-bottom: 1rem;
+}
+
+.hero-section .lead {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   SEÇÕES GENÉRICAS
+========================================= */
+
+section {
+    scroll-margin-top: 80px; /* evita que o conteúdo fique colado na navbar ao clicar no menu */
+}
+
+#about,
+#services,
+#benefits,
+#testimonials {
+    background-color: var(--light-bg-color);
+}
+
+/* Containers internos */
+
+section .container {
+    max-width: 1140px;
+}
+
+/* Ícones de seção */
+
+#about i,
+#services i,
+#benefits i {
+    color: var(--primary-color) !important;
+}
+
+/* Texto secundário */
+
+.text-muted {
+    color: var(--muted-text-color) !important;
+}
+
+/* =========================================
+   CARDS (SERVIÇOS, VANTAGENS, DEPOIMENTOS)
+========================================= */
+
+.card {
+    border-radius: var(--radius-soft);
+    border: 1px solid var(--border-soft-color);
+    background-color: var(--card-bg-color);
+    box-shadow: var(--shadow-soft);
+}
+
+.card-title {
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.card-footer {
+    background-color: transparent;
+}
+
+/* Listas com ícone de check */
+
+.card ul li {
+    margin-bottom: 0.4rem;
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    border-radius: 999px;
+    font-weight: 600;
+    padding: 0.6rem 1.8rem;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: #a93226;
+    border-color: #a93226;
+}
+
+.btn-light {
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+/* =========================================
+   CARROSSEL DE CLIENTES / CONDOMÍNIOS
+========================================= */
+
+#clients {
+    position: relative;
+}
+
+#clients h2 {
+    color: #ffffff;
+}
+
+#clients p {
+    color: #dcdcdc;
+}
+
+#clients .carousel-inner {
+    min-height: 120px;
+}
+
+#clients img {
+    max-height: 70px;
+    object-fit: contain;
+}
+
+/* Controles do carrossel */
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+/* =========================================
+   CONTATO / FORMULÁRIO
+========================================= */
+
+#contact {
+    background-color: #f9f9f9;
+}
+
+#contact .form-label {
+    font-size: 0.95rem;
+}
+
+#contact .form-control,
+#contact .form-select {
+    border-radius: 0.5rem;
+    border: 1px solid #dddddd;
+}
+
+#contact .form-control:focus,
+#contact .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.15rem rgba(192, 57, 43, 0.15);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    background-color: var(--dark-color);
+    color: #f1f1f1;
+    font-size: 0.95rem;
+}
+
+footer h5 {
+    margin-bottom: 1rem;
+}
+
+footer a {
+    color: #f1f1f1;
+}
+
+footer a:hover {
+    color: var(--secondary-color);
+}
+
+/* =========================================
+   BOTÃO FLUTUANTE WHATSAPP
+========================================= */
+
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 22px;
+    right: 18px;
+    background-color: #25d366;
+    color: #fff;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.whatsapp-float img {
+    width: 36px;
+    height: 36px;
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-2px);
+    transition: transform 0.15s ease-in-out;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 991.98px) {
+    .navbar-nav .nav-link {
+        padding: 0.4rem 0 !important;
+    }
+
+    .hero-section {
+        padding: 5rem 1.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+
+    .hero-section .lead {
+        font-size: 0.95rem;
+    }
+
+    .whatsapp-float {
+        width: 52px;
+        height: 52px;
+        bottom: 18px;
+        right: 14px;
+    }
+
+    .whatsapp-float img {
+        width: 30px;
+        height: 30px;
+    }
+}
